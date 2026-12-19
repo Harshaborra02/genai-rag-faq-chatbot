@@ -79,3 +79,17 @@ This is an academic/demo project and has not been hardened for production. Revie
 - `admins/` — admin views
 - `assets/templates/` — HTML templates
 - `assets/static/` — static JavaScript assets
+
+## Screenshots
+
+### Login Page
+![Login Page](assets/screenshots/login.png)
+
+### User Dashboard
+![Dashboard](assets/screenshots/dashboard.png)
+
+### PDF Upload
+![PDF Upload](assets/screenshots/pdf-upload.png)
+
+### RAG Chatbot
+![RAG Chatbot](assets/screenshots/chatbot.png)
