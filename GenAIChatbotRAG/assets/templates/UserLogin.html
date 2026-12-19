@@ -1,0 +1,50 @@
+{%extends 'base.html'%}
+{% load static %}
+
+{%block contents%}
+<div class="rag-hero-strip">
+  <div class="eyebrow">Welcome Back</div>
+  <h1>User Login</h1>
+  <p>Sign in to continue to the Gen AI FAQ Chatbot</p>
+</div>
+
+<div class="rag-page" style="max-width:440px;">
+  <div class="rag-card">
+    <div class="rag-badge blue">User Access</div>
+    <h3 class="rag-card-title">User Login Form</h3>
+    <hr class="rag-divider">
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="rag-alert error">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form action="{%url 'UserLoginCheck'%}" method="POST">
+        {% csrf_token %}
+
+        <div class="rag-form-group">
+            <label class="rag-label">Login ID</label>
+            <input type="text" name="loginid" id="Name" class="rag-input"
+                   placeholder="Enter your Login Id" required/>
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Password</label>
+            <input type="password" name="pswd" id="Pass" class="rag-input"
+                   placeholder="Enter your Password" required/>
+        </div>
+
+        <button type="submit" name="submit" class="rag-btn rag-btn-primary" style="width:100%; justify-content:center;">
+            Sign In
+        </button>
+    </form>
+
+    <hr class="rag-divider">
+    <p style="text-align:center; font-size:13px;">
+      Don't have an account?
+      <a href="{% url 'UserRegistrations' %}" style="color: var(--blue); text-decoration:none;">Register here</a>
+    </p>
+  </div>
+</div>
+{%endblock%}

@@ -1,0 +1,163 @@
+{% extends 'users/userbase.html' %}
+{%load static%}
+{%block contents%}
+
+<!-- ── Page hero ── -->
+<div style="background: linear-gradient(90deg, var(--slate) 0%, #111827 100%); border-bottom:1px solid var(--border); padding:2.5rem 0 2rem;">
+  <div class="container" style="max-width:1200px; margin:0 auto; padding:0 2rem;">
+    <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#a78bfa; margin-bottom:6px;">
+      Advanced retrieval-augmented generation
+    </div>
+    <h1 style="font-size:26px; font-weight:700; color:var(--white); margin:0; letter-spacing:-0.02em;">
+      Chat with Advanced RAG
+    </h1>
+    <p style="color:var(--muted); font-size:14px; margin:6px 0 0;">
+      Powered by Gemini — multi-query expansion, re-ranking, and grounded generation.
+    </p>
+  </div>
+</div>
+
+<!-- ── Main ── -->
+<div class="rag-page">
+  <div style="display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start;">
+
+    <!-- Chat panel (left / full width on mobile) -->
+    <div>
+
+      <!-- Conversation display -->
+      <div class="rag-card" style="margin-bottom:16px; min-height:200px;">
+
+        {% if bot_text or bot_images %}
+
+          <!-- User message -->
+          <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:16px;">
+            <div style="width:34px; height:34px; border-radius:50%; background:rgba(79,142,247,0.15); border:1px solid rgba(79,142,247,0.3); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">👤</div>
+            <div>
+              <div style="font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">You</div>
+              <div style="background:rgba(79,142,247,0.1); border:1px solid rgba(79,142,247,0.2); border-radius:0 12px 12px 12px; padding:11px 15px; font-size:14px; color:var(--text); max-width:85%; line-height:1.7;">
+                {{ user_input }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Gemini text response -->
+          {% if bot_text %}
+          <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:16px;">
+            <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#7c3aed,#db2777); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">✦</div>
+            <div>
+              <div style="font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Gemini</div>
+              <div style="background:var(--surface); border:1px solid var(--border2); border-radius:0 12px 12px 12px; padding:14px 16px; font-size:14px; color:var(--text2); max-width:90%; line-height:1.8;">
+                {{ bot_text|linebreaks }}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Gemini image responses -->
+          {% for img in bot_images %}
+          <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:12px;">
+            <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#7c3aed,#db2777); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">✦</div>
+            <div>
+              <img src="{{ img }}" alt="Gemini response image"
+                   style="max-width:100%; border-radius:10px; border:1px solid var(--border); display:block;">
+            </div>
+          </div>
+          {% endfor %}
+
+        {% else %}
+
+          <!-- Empty state -->
+          <div style="text-align:center; padding:2.5rem 1rem;">
+            <div style="font-size:38px; margin-bottom:12px;">✦</div>
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; color:var(--text); margin-bottom:8px;">
+              Ask the Advanced RAG system
+            </div>
+            <p style="font-size:13.5px; max-width:380px; margin:0 auto; color:var(--muted);">
+              Type a question below. The system uses multi-query expansion and semantic re-ranking to find the most relevant context before generating an answer.
+            </p>
+          </div>
+
+        {% endif %}
+      </div>
+
+      <!-- Input form -->
+      <div class="rag-card">
+        <form method="POST">
+          {% csrf_token %}
+          <div class="rag-form-group" style="margin-bottom:12px;">
+            <textarea name="user_input" rows="3"
+              style="width:100%; background:var(--slate); border:1px solid var(--border2); border-radius:var(--radius); color:var(--text); font-size:14px; font-family:'Inter',sans-serif; padding:11px 14px; outline:none; resize:vertical; transition:border-color 0.15s; line-height:1.6;"
+              placeholder="Ask something about the annual reports..."
+              onfocus="this.style.borderColor='#a78bfa'"
+              onblur="this.style.borderColor='var(--border2)'">{{ user_input }}</textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit"
+              style="display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:500; padding:10px 22px; border-radius:var(--radius); border:none; cursor:pointer; background:linear-gradient(135deg,#7c3aed,#db2777); color:#fff; font-family:'Inter',sans-serif; transition:opacity 0.15s;"
+              onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+              Send to Gemini →
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div><!-- /left col -->
+
+    <!-- Info sidebar (right) -->
+    <div>
+      <div class="rag-card" style="margin-bottom:16px;">
+        <span class="rag-badge violet">Pipeline</span>
+        <div class="rag-card-title" style="margin-bottom:1rem;">Advanced RAG stages</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          {% for step in "123456"|make_list %}
+          {% endfor %}
+          <div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="width:22px; height:22px; background:rgba(124,58,237,0.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#a78bfa; flex-shrink:0;">1</div>
+            <div style="font-size:13px; color:var(--text2);">Query received</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="width:22px; height:22px; background:rgba(124,58,237,0.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#a78bfa; flex-shrink:0;">2</div>
+            <div style="font-size:13px; color:var(--text2);">Multi-query expansion</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="width:22px; height:22px; background:rgba(124,58,237,0.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#a78bfa; flex-shrink:0;">3</div>
+            <div style="font-size:13px; color:var(--text2);">Vector retrieval (FAISS)</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="width:22px; height:22px; background:rgba(124,58,237,0.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#a78bfa; flex-shrink:0;">4</div>
+            <div style="font-size:13px; color:var(--text2);">Re-ranking passages</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="width:22px; height:22px; background:rgba(124,58,237,0.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#a78bfa; flex-shrink:0;">5</div>
+            <div style="font-size:13px; color:var(--text2);">Context assembly</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; padding:8px 0;">
+            <div style="width:22px; height:22px; background:rgba(124,58,237,0.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#a78bfa; flex-shrink:0;">6</div>
+            <div style="font-size:13px; color:var(--text2);">Gemini answer generation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rag-card">
+        <span class="rag-badge green">Tips</span>
+        <div class="rag-card-title" style="margin-bottom:10px; font-size:14px;">Getting better answers</div>
+        <ul style="font-size:13px; color:var(--muted); padding-left:1.2rem; margin:0; line-height:2;">
+          <li>Ask specific, direct questions</li>
+          <li>Mention a year, quarter, or metric</li>
+          <li>Ask for comparisons across periods</li>
+          <li>Reference a specific section by name</li>
+        </ul>
+      </div>
+    </div><!-- /sidebar -->
+
+  </div><!-- /grid -->
+</div>
+
+<style>
+@media (max-width: 900px) {
+  .rag-page > div[style*="grid-template-columns:1fr 340px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{%endblock%}

@@ -1,0 +1,112 @@
+{%extends 'base.html'%}
+{% load static %}
+
+{%block contents%}
+<div class="rag-hero-strip">
+  <div class="eyebrow">Get Started</div>
+  <h1>Create Your Account</h1>
+  <p>Register to access the Gen AI FAQ Chatbot</p>
+</div>
+
+<div class="rag-page" style="max-width:700px;">
+  <div class="rag-card">
+    <div class="rag-badge blue">New User</div>
+    <h3 class="rag-card-title">Voter Register Form</h3>
+    <hr class="rag-divider">
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="rag-alert error">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form action="{%url 'UserRegistrations'%}" method="POST">
+        {% csrf_token %}
+
+        <div class="rag-form-group">
+            <label class="rag-label">User Name</label>
+            {{form.name}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Login ID</label>
+            {{form.loginid}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Password</label>
+            {{form.password}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Mobile</label>
+            {{form.mobile}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Email</label>
+            {{form.email}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Locality</label>
+            {{form.locality}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Address</label>
+            {{form.address}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">City</label>
+            {{form.city}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Aadhar</label>
+            {{form.aadhar}}
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Age</label>
+            {{form.age}}
+        </div>
+
+        <div class="rag-form-group" style="display:none;">
+            {{form.status}}
+        </div>
+
+        <button class="rag-btn rag-btn-primary" type="submit" style="width:100%; justify-content:center;">
+            Register
+        </button>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Make Django-rendered form widgets match the rag-input style */
+  .rag-form-group input,
+  .rag-form-group select,
+  .rag-form-group textarea {
+    width: 100%;
+    background: var(--slate);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .rag-form-group input:focus,
+  .rag-form-group select:focus,
+  .rag-form-group textarea:focus {
+    border-color: var(--blue);
+  }
+  .rag-form-group input::placeholder {
+    color: var(--muted);
+  }
+</style>
+{%endblock%}

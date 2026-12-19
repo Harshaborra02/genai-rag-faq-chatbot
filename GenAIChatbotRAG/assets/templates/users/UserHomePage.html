@@ -1,0 +1,94 @@
+{% extends 'users/userbase.html' %}
+{%load static%}
+{%block contents%}
+
+<!-- ── Page hero ── -->
+<div style="background: linear-gradient(90deg, var(--slate) 0%, #111827 100%); border-bottom:1px solid var(--border); padding:2.5rem 0 2rem;">
+  <div class="container" style="max-width:1200px; margin:0 auto; padding:0 2rem;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:6px;">
+          User portal
+        </div>
+        <h1 style="font-size:26px; font-weight:700; color:var(--white); margin:0; letter-spacing:-0.02em;">
+          Welcome back
+        </h1>
+        <p style="color:var(--muted); font-size:14px; margin:6px 0 0;">
+          Upload annual reports and query them using the Gen AI RAG chatbot.
+        </p>
+      </div>
+      <a href="{% url 'pdf_upload_view' %}" class="rag-btn rag-btn-primary">
+        Open chatbot →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main ── -->
+<div class="rag-page">
+
+  <!-- Quick-access cards -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:2.5rem;">
+
+    <a href="{% url 'pdf_upload_view' %}" style="text-decoration:none;">
+      <div class="rag-card" style="cursor:pointer; height:100%;">
+        <div style="font-size:28px; margin-bottom:10px;">📄</div>
+        <span class="rag-badge blue">Upload</span>
+        <div class="rag-card-title">Chatbot</div>
+        <p>Upload a PDF annual report and ask natural language questions about its content.</p>
+      </div>
+    </a>
+
+    <a href="{% url 'text_similarity' %}" style="text-decoration:none;">
+      <div class="rag-card" style="cursor:pointer; height:100%;">
+        <div style="font-size:28px; margin-bottom:10px;">🧠</div>
+        <span class="rag-badge teal">Embeddings</span>
+        <div class="rag-card-title">Text similarity</div>
+        <p>Explore how semantic embedding models measure similarity between financial text passages.</p>
+      </div>
+    </a>
+
+    <a href="{% url 'adv_rag_system' %}" style="text-decoration:none;">
+      <div class="rag-card" style="cursor:pointer; height:100%;">
+        <div style="font-size:28px; margin-bottom:10px;">⚡</div>
+        <span class="rag-badge violet">Advanced</span>
+        <div class="rag-card-title">Advanced RAG</div>
+        <p>Use the full hybrid retrieval pipeline with re-ranking, multi-query expansion, and LLM synthesis.</p>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- About card -->
+  <div class="rag-card" style="margin-bottom:2rem;">
+    <span class="rag-badge green">About this system</span>
+    <div class="rag-card-title">How the RAG pipeline works</div>
+    <hr class="rag-divider">
+    <p>
+      This platform uses an Advanced Retrieval-Augmented Generation (RAG) architecture to answer questions about
+      financial reports. When you upload a PDF, the system extracts text using PyPDF2, splits it into semantic
+      chunks using LangChain's RecursiveCharacterTextSplitter, and encodes each chunk as a dense vector using
+      an embedding model. These vectors are stored in a FAISS index.
+    </p>
+    <p style="margin-top:0.75rem;">
+      When you ask a question, your query is also embedded and compared against the stored vectors to find the
+      most relevant passages. Those passages are passed to a large language model which synthesizes a concise,
+      grounded answer — no hallucination, only content from your document.
+    </p>
+  </div>
+
+  <!-- Pipeline steps -->
+  <div class="rag-card">
+    <div class="rag-card-title" style="margin-bottom:1rem;">Your query journey</div>
+    <div class="rag-pipeline">
+      <div class="rag-step"><div class="rag-step-num">Upload</div><div class="rag-step-label">Add your PDF</div></div>
+      <div class="rag-step"><div class="rag-step-num">Ingest</div><div class="rag-step-label">Text extracted</div></div>
+      <div class="rag-step"><div class="rag-step-num">Index</div><div class="rag-step-label">Vectors built</div></div>
+      <div class="rag-step"><div class="rag-step-num">Ask</div><div class="rag-step-label">Type your question</div></div>
+      <div class="rag-step"><div class="rag-step-num">Retrieve</div><div class="rag-step-label">Top chunks found</div></div>
+      <div class="rag-step"><div class="rag-step-num">Answer</div><div class="rag-step-label">LLM responds</div></div>
+    </div>
+  </div>
+
+</div>
+{%endblock%}

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{%load static%}
+{%block contents%}
+
+<!-- ── Hero ── -->
+<div style="background: linear-gradient(135deg, var(--slate) 0%, #111827 100%); border-bottom: 1px solid var(--border); padding: 5rem 0 4rem; text-align: center;">
+  <div class="container">
+    <div style="display:inline-flex; align-items:center; gap:7px; background:rgba(79,142,247,0.12); border:1px solid rgba(79,142,247,0.25); border-radius:20px; padding:5px 14px; font-size:12px; font-weight:600; color:var(--blue); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:1.5rem;">
+      ⚡ Advanced RAG Architecture
+    </div>
+    <h1 style="font-size:42px; font-weight:700; color:var(--white); margin:0 0 1rem; letter-spacing:-0.03em; max-width:720px; margin-left:auto; margin-right:auto; line-height:1.2;">
+      Gen AI driven FAQ Chatbot<br>
+      <span style="background: linear-gradient(90deg, var(--blue), #a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">for Annual Reports</span>
+    </h1>
+    <p style="font-size:16px; color:var(--muted); max-width:540px; margin:0 auto 2.5rem; line-height:1.7;">
+      Query financial disclosures, management reports, and SEC filings using semantic search, vector embeddings, and LLM-powered answers.
+    </p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="{% url 'UserLogin' %}" class="rag-btn rag-btn-primary" style="font-size:14px; padding:11px 26px;">
+        Get started →
+      </a>
+      <a href="{% url 'AdminLogin' %}" class="rag-btn rag-btn-ghost" style="font-size:14px; padding:11px 26px;">
+        Admin login
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main content ── -->
+<div class="rag-page">
+
+  <!-- Stats row -->
+  <div class="rag-stats" style="margin-bottom:2.5rem;">
+    <div class="rag-stat">
+      <div class="rag-stat-val">PDF</div>
+      <div class="rag-stat-label">Document ingestion</div>
+    </div>
+    <div class="rag-stat">
+      <div class="rag-stat-val">RAG</div>
+      <div class="rag-stat-label">Retrieval pipeline</div>
+    </div>
+    <div class="rag-stat">
+      <div class="rag-stat-val">LLM</div>
+      <div class="rag-stat-label">Answer generation</div>
+    </div>
+    <div class="rag-stat">
+      <div class="rag-stat-val">VDB</div>
+      <div class="rag-stat-label">Vector database</div>
+    </div>
+  </div>
+
+  <!-- Feature cards -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:2.5rem;">
+
+    <div class="rag-card">
+      <span class="rag-badge blue">Phase 1</span>
+      <div class="rag-card-title">PDF extraction</div>
+      <p>PyPDF2 systematically extracts raw text from annual and quarterly financial reports, preserving sequential content order while filtering boilerplate headers and footers.</p>
+    </div>
+
+    <div class="rag-card">
+      <span class="rag-badge violet">Phase 2</span>
+      <div class="rag-card-title">Text chunking</div>
+      <p>RecursiveCharacterTextSplitter divides documents into coherent 1000-character chunks at logical paragraph and section boundaries, optimized for vector indexing.</p>
+    </div>
+
+    <div class="rag-card">
+      <span class="rag-badge green">Phase 3</span>
+      <div class="rag-card-title">Semantic retrieval</div>
+      <p>Embedding models convert chunks into high-dimensional vectors stored in a FAISS index. Queries retrieve the most contextually relevant passages for LLM answer synthesis.</p>
+    </div>
+
+  </div>
+
+  <!-- RAG pipeline visual -->
+  <div class="rag-card">
+    <div class="rag-card-title" style="margin-bottom:1rem;">System pipeline</div>
+    <div class="rag-pipeline">
+      <div class="rag-step"><div class="rag-step-num">Step 1</div><div class="rag-step-label">Load PDF</div></div>
+      <div class="rag-step"><div class="rag-step-num">Step 2</div><div class="rag-step-label">Extract text</div></div>
+      <div class="rag-step"><div class="rag-step-num">Step 3</div><div class="rag-step-label">Chunk & embed</div></div>
+      <div class="rag-step"><div class="rag-step-num">Step 4</div><div class="rag-step-label">Index vectors</div></div>
+      <div class="rag-step"><div class="rag-step-num">Step 5</div><div class="rag-step-label">Query & retrieve</div></div>
+      <div class="rag-step"><div class="rag-step-num">Step 6</div><div class="rag-step-label">LLM answer</div></div>
+    </div>
+  </div>
+
+  <!-- CTA strip -->
+  <div style="margin-top:2.5rem; background: linear-gradient(135deg, rgba(79,142,247,0.08) 0%, rgba(124,58,237,0.08) 100%); border:1px solid rgba(79,142,247,0.2); border-radius:var(--radius-lg); padding:2rem; text-align:center;">
+    <h3 style="font-size:20px; margin:0 0 0.5rem;">Ready to query your reports?</h3>
+    <p style="color:var(--muted); font-size:14px; margin:0 0 1.5rem;">Register as a user to upload PDFs and start asking questions.</p>
+    <a href="{% url 'UserRegistrations' %}" class="rag-btn rag-btn-primary">Create account →</a>
+  </div>
+
+</div>
+{%endblock%}

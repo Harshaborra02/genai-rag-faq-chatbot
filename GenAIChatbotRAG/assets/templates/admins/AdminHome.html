@@ -1,0 +1,109 @@
+{% extends 'admins/adminbase.html' %}
+{%load static%}
+{%block contents%}
+
+<!-- ── Page hero ── -->
+<div style="background: linear-gradient(90deg, var(--slate) 0%, #111827 100%); border-bottom:1px solid var(--border); padding:2.5rem 0 2rem;">
+  <div class="container" style="max-width:1200px; margin:0 auto; padding:0 2rem;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#a78bfa; margin-bottom:6px;">
+          Admin dashboard
+        </div>
+        <h1 style="font-size:26px; font-weight:700; color:var(--white); margin:0; letter-spacing:-0.02em;">
+          System overview
+        </h1>
+        <p style="color:var(--muted); font-size:14px; margin:6px 0 0;">
+          Monitor users, documents, and query logs from a single panel.
+        </p>
+      </div>
+      <a href="{% url 'RegisterUsersView' %}" class="rag-btn rag-btn-primary">
+        View all users →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main ── -->
+<div class="rag-page">
+
+  <!-- Stat cards -->
+  <div class="rag-stats" style="margin-bottom:2.5rem;">
+    <div class="rag-stat">
+      <div class="rag-stat-val" style="color:#a78bfa;">∞</div>
+      <div class="rag-stat-label">Registered users</div>
+    </div>
+    <div class="rag-stat">
+      <div class="rag-stat-val" style="color:#a78bfa;">PDF</div>
+      <div class="rag-stat-label">Reports uploaded</div>
+    </div>
+    <div class="rag-stat">
+      <div class="rag-stat-val" style="color:#a78bfa;">RAG</div>
+      <div class="rag-stat-label">Query pipeline</div>
+    </div>
+    <div class="rag-stat">
+      <div class="rag-stat-val" style="color:#4ade80;">✓</div>
+      <div class="rag-stat-label">System healthy</div>
+    </div>
+  </div>
+
+  <!-- Two column layout -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; margin-bottom:2rem;">
+
+    <!-- Text chunking explanation -->
+    <div class="rag-card">
+      <span class="rag-badge violet">NLP pipeline</span>
+      <div class="rag-card-title">Text chunking — RecursiveCharacterTextSplitter</div>
+      <hr class="rag-divider">
+      <p>
+        Ingested PDFs are divided into coherent semantic pieces using LangChain's
+        RecursiveCharacterTextSplitter. Each chunk respects logical boundaries —
+        paragraph breaks and section headers — and targets a pre-established limit
+        of approximately 1,000 characters. This ensures each fragment is
+        self-contained enough for retrieval while remaining small enough for
+        efficient vector indexing.
+      </p>
+      <p style="margin-top:0.75rem;">
+        The recursive splitting iteratively subdivides long sections without
+        breaking words unnaturally, preserving readability throughout the pipeline.
+      </p>
+    </div>
+
+    <!-- Admin quick actions -->
+    <div class="rag-card">
+      <span class="rag-badge green">Quick actions</span>
+      <div class="rag-card-title">Admin controls</div>
+      <hr class="rag-divider">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="{% url 'RegisterUsersView' %}" class="rag-btn rag-btn-ghost" style="justify-content:space-between;">
+          <span>Manage users</span>
+          <span style="color:var(--muted); font-size:12px;">View all →</span>
+        </a>
+        <div class="rag-btn rag-btn-ghost" style="justify-content:space-between; cursor:default;">
+          <span>Uploaded reports</span>
+          <span style="color:var(--muted); font-size:12px;">View all →</span>
+        </div>
+        <div class="rag-btn rag-btn-ghost" style="justify-content:space-between; cursor:default;">
+          <span>Query history</span>
+          <span style="color:var(--muted); font-size:12px;">View logs →</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pipeline card -->
+  <div class="rag-card">
+    <div class="rag-card-title" style="margin-bottom:1rem;">Full RAG pipeline — admin view</div>
+    <div class="rag-pipeline">
+      <div class="rag-step"><div class="rag-step-num">Ingest</div><div class="rag-step-label">PDF upload</div></div>
+      <div class="rag-step"><div class="rag-step-num">Extract</div><div class="rag-step-label">PyPDF2 text</div></div>
+      <div class="rag-step"><div class="rag-step-num">Split</div><div class="rag-step-label">Chunk text</div></div>
+      <div class="rag-step"><div class="rag-step-num">Embed</div><div class="rag-step-label">Vectorize</div></div>
+      <div class="rag-step"><div class="rag-step-num">Store</div><div class="rag-step-label">FAISS index</div></div>
+      <div class="rag-step"><div class="rag-step-num">Query</div><div class="rag-step-label">LLM answer</div></div>
+    </div>
+  </div>
+
+</div>
+{%endblock%}

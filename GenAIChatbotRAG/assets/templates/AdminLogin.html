@@ -1,0 +1,49 @@
+{%extends 'base.html'%}
+{% load static %}
+
+{%block contents%}
+<div class="rag-hero-strip">
+  <div class="eyebrow">Restricted Access</div>
+  <h1>Admin Login</h1>
+  <p>Sign in with your administrator credentials</p>
+</div>
+
+<div class="rag-page" style="max-width:440px;">
+  <div class="rag-card">
+    <div class="rag-badge violet">Admin Access</div>
+    <h3 class="rag-card-title">Admin User Login Form</h3>
+    <hr class="rag-divider">
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="rag-alert success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form action="{%url 'AdminLoginCheck'%}" method="POST">
+        {% csrf_token %}
+
+        <div class="rag-form-group">
+            <label class="rag-label">Login ID</label>
+            <input type="text" class="rag-input" name="loginid" required
+                   placeholder="Enter Login Id">
+        </div>
+
+        <div class="rag-form-group">
+            <label class="rag-label">Password</label>
+            <input type="password" class="rag-input" name="pswd" required
+                   placeholder="Enter password">
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button class="rag-btn rag-btn-primary" type="submit" style="flex:1; justify-content:center;">
+                Login
+            </button>
+            <button class="rag-btn rag-btn-ghost" type="reset" style="flex:1; justify-content:center;">
+                Reset
+            </button>
+        </div>
+    </form>
+  </div>
+</div>
+{%endblock%}
